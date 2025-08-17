@@ -1,0 +1,246 @@
+<div class="logo-area">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="Logo" class="logo">
+</div>
+</div>
+  <head>
+  <meta charset="UTF-8">
+  <title>NEBOSH Certificate Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লোগো মাঝখানে</title>
+  <link rel="stylesheet" href="index.css"> <!-- CSS ফাইল লিঙ্ক করা হলো -->
+</head>
+<body>
+  <div class="logo-container">
+    <img src="logo.png" alt="লোগো" class="logo">
+  </div>
+</body>
+</html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NEBOSH Certificate Verification</title>
+  <style>
+    body {
+      background: #f2f6fa;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    #stepper {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+    #stepper button {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      background: #ddd;
+      margin-bottom: 2px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    #stepper button.active {
+      background: #a6e1fa;
+    }
+    .step {
+      margin-top: 20px;
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+    table {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 4px;
+      border: 1px solid #bbb;
+      border-radius: 2px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 6px 16px;
+      background: #2c98f0;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin-top: 7px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    @media(max-width:600px){
+      .container {max-width:98vw;}
+      table td {font-size: 15px;}
+      button, input {font-size: 15px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Stepper -->
+    <div id="stepper">
+      <button onclick="goToStep(0)" id="step0-btn">Disclaimer</button>
+      <button onclick="goToStep(1)" id="step1-btn">Your Details</button>
+      <button onclick="goToStep(2)" id="step2-btn">Learner Details</button>
+      <button onclick="goToStep(3)" id="step3-btn">Finished</button>
+    </div>
+
+    <!-- Step 0: Disclaimer -->
+    <div class="step active" id="step0">
+      <h4>IMPORTANT, PLEASE READ BEFORE CONTINUING</h4>
+      <p>
+        NEBOSH takes the security of personal data and NEBOSH certificates extremely seriously. As part of the verification process, NEBOSH will email the learner that was originally issued this certificate to authenticate your request.
+        <br><br>
+        To allow the learner to identify who is requesting information relating to them, your name and organisation will be provided to the learner to allow them to authorise your request.
+        <br><br>
+        Your email address will be used by NEBOSH to confirm the outcome of your request within 2 working days of submission.
+        <br><br>
+        Please note: The outcome of this request will be recorded and held by NEBOSH for monitoring purposes. This includes your name, organisation and email address. Please tick the box below to confirm your acceptance or contact NEBOSH.
+      </p>
+      <label><input type="checkbox" id="acceptCheck" /> I accept the disclaimer.</label><br>
+      <button id="step0-continue" onclick="nextStep()" disabled>Continue</button>
+    </div>
+
+    <!-- Step 1: Your Details -->
+    <div class="step" id="step1">
+      <h3>Your Details</h3>
+      <table>
+        <tr>
+          <td>Your Name</td>
+          <td><input type="text" id="name"></td>
+        </tr>
+        <tr>
+          <td>Your Organisation</td>
+          <td><input type="text" id="organisation"></td>
+        </tr>
+        <tr>
+          <td>Your Email</td>
+          <td><input type="email" id="email"></td>
+        </tr>
+      </table>
+      <p id="step1-error" style="color:red"></p>
+      <button id="step1-continue" onclick="nextStep()" disabled>Continue</button>
+    </div>
+
+    <!-- Step 2: Learner Details -->
+    <div class="step" id="step2">
+      <h3>Learner Details</h3>
+      <table>
+        <tr>
+          <td>Your Name:</td>
+          <td id="review-name"></td>
+        </tr>
+        <tr>
+          <td>Your Organisation:</td>
+          <td id="review-organisation"></td>
+        </tr>
+        <tr>
+          <td>Your Email:</td>
+          <td id="review-email"></td>
+        </tr>
+      </table>
+      <div style="display:flex; justify-content:space-between;">
+        <button onclick="prevStep()">Back</button>
+        <button onclick="sendRequest()">Send Request</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Finished -->
+    <div class="step" id="step3">
+      <h3>
+        Thank you for your request to verify a NEBOSH certificate. Your request has been sent to the learner that was issued this certificate for authentication.
+      </h3>
+      <p>
+        Verification of this document is not complete until you have received formal verification by email from NEBOSH.<br><br>
+        An email will be sent to you within 2 working days confirming the outcome of your request. Full information of our verification process and additional guidance on how to verify certificates is available on the NEBOSH website.
+      </p>
+    </div>
+  </div>
+  <script>
+    let currentStep = 0;
+    const totalSteps = 4;
+
+    function showStep(idx) {
+      for(let i=0; i<totalSteps; i++) {
+        document.getElementById("step"+i).classList.remove("active");
+        document.getElementById("step"+i+"-btn").classList.remove("active");
+      }
+      document.getElementById("step"+idx).classList.add("active");
+      document.getElementById("step"+idx+"-btn").classList.add("active");
+      currentStep = idx;
+    }
+
+    function nextStep() {
+      if(currentStep === 1) updateReview();
+      showStep(currentStep+1);
+    }
+    function prevStep() {
+      showStep(currentStep-1);
+    }
+    function goToStep(idx) {
+      if(idx <= currentStep) showStep(idx);
+    }
+
+    // Step 0: Disclaimer Acceptance
+    document.getElementById("acceptCheck").addEventListener("change", function() {
+      document.getElementById("step0-continue").disabled = !this.checked;
+    });
+
+    // Step 1: Your Details Validation
+    ["name","organisation","email"].forEach(id => {
+      document.getElementById(id).addEventListener("input", validateStep1);
+    });
+    function validateStep1() {
+      let name = document.getElementById("name").value.trim();
+      let org = document.getElementById("organisation").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let error = "";
+      if(!name || !org || !email.endsWith("@gmail.com")) {
+        error = "Please fill all fields and enter a valid @gmail.com email address.";
+        document.getElementById("step1-continue").disabled = true;
+      } else {
+        document.getElementById("step1-continue").disabled = false;
+      }
+      document.getElementById("step1-error").textContent = error;
+    }
+
+    // Step 2: Review
+    function updateReview() {
+      document.getElementById("review-name").textContent = document.getElementById("name").value;
+      document.getElementById("review-organisation").textContent = document.getElementById("organisation").value;
+      document.getElementById("review-email").textContent = document.getElementById("email").value;
+    }
+
+    // Step 2: Send Request
+    function sendRequest() {
+      // You can add fetch/ajax for backend integration here if needed
+      showStep(3);
+    }
+
+    // Initial Show
+    showStep(0);
+  </script>
+</body>
+</html>

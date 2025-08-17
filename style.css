@@ -1,0 +1,240 @@
+.logo-area {
+  text-align: center;
+  margin-bottom: 15px;
+}
+.logo {
+  max-width: 150px;
+  height: auto;
+}
+  body{
+  background: linear-gradient(135deg, #e9f5ff 0%, #d2e6fa 100%);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  color: #222;
+}
+
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 32px 20px 24px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(60,100,180,0.10), 0 1.5px 4px rgba(60,100,180,0.07);
+}
+
+.logo-area {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  max-width: 130px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(60,100,180,0.07);
+}
+
+#stepper {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#stepper button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #ecf6fc;
+  color: #2c98f0;
+  font-size: 17px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+#stepper button.active {
+  background: #2c98f0;
+  color: #fff;
+}
+
+.step {
+  margin-top: 18px;
+  display: none;
+  animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.step.active {
+  display: block;
+}
+
+h3, h4 {
+  font-family: 'Segoe UI Semibold','Roboto Slab', Arial, sans-serif;
+  color: #2167b0;
+  font-weight: 600;
+  font-size: 22px;
+  margin-bottom: 14px;
+  letter-spacing: 0.8px;
+}
+
+h4 {
+  font-size: 19px;
+}
+
+p {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+table td {
+  font-size: 17px;
+  padding: 7px 0;
+  color: #224b7a;
+}
+
+input[type="text"], input[type="email"] {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #b7d6f3;
+  border-radius: 5px;
+  background: #f8fbff;
+  box-sizing: border-box;
+  font-size: 16px;
+  margin-top: 2px;
+  transition: border 0.2s;
+}
+
+input[type="text"]:focus, input[type="email"]:focus {
+  border: 1.5px solid #2c98f0;
+  outline: none;
+}
+
+label {
+  font-size: 16px;
+  color: #1965a6;
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+button {
+  padding: 9px 24px;
+  background: linear-gradient(90deg,#2c98f0 60%,#4ec5f7 100%);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-top: 9px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(44,152,240,0.10);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+button:disabled {
+  background: #a5c7e5;
+  cursor: not-allowed;
+}
+
+#step1-error, #step2-error {
+  color: #e23333;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+@media(max-width:600px){
+  .container {max-width:98vw;}
+  table td {font-size: 15px;}
+  button, input {font-size: 15px;}
+  h3, h4 {font-size: 18px;}
+  p {font-size: 14px;}
+}
+.logo {
+  max-width: 130px;
+  height: auto;
+  opacity: 0;
+  animation: fadeInLogo 1.2s ease forwards;
+}
+
+@keyframes fadeInLogo {
+  from { opacity: 0; transform: scale(0.8);}
+  to { opacity: 1; transform: scale(1);}
+}
+button {
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+button:hover {
+  box-shadow: 0 4px 18px rgba(44,152,240,0.20);
+  transform: translateY(-2px) scale(1.08);
+}
+.step.active {
+  display: block;
+  animation: fadeInStep 0.6s;
+}
+
+@keyframes fadeInStep {
+  from { opacity: 0; transform: translateY(12px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+h2 {
+  animation: colorChange 2s infinite alternate;
+}
+
+@keyframes colorChange {
+  from { color: #2c98f0; }
+  to { color: #224b7a; }
+}
+table {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: tableFadeIn 0.8s ease forwards;
+  /* যদি একাধিক টেবিল একসাথে আসে, delay দিতে পারো */
+  animation-delay: 0.25s;
+}
+
+@keyframes tableFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f8fbff 0%, #e2ecf6 60%, #c1d6f2 100%);
+  color: #222;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+.container {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(60,100,180,0.10);
+  border-radius: 14px;
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eaf6ff 0%, #f6f9fd 45%, #d1e5ff 100%);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f8fbff 0%, #e2ecf6 60%, #c1d6f2 100%);
+  color: #222;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+.container {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(60,100,180,0.10);
+  border-radius: 14px;
+}
